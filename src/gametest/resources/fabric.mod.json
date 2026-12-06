@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "death_capsule-gametest",
+  "version": "1.0.0",
+  "name": "Death Capsule game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.frequin.deathcapsule.gametest.SmokeGameTests"
+    ]
+  },
+  "depends": {
+    "death_capsule": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

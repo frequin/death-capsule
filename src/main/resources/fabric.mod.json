@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "death_capsule",
+  "version": "${version}",
+
+  "name": "Death Capsule",
+  "description": "A small personal storage that survives death. Fewer slots as the difficulty rises; containers not allowed.",
+  "authors": [
+    "Florent Requin"
+  ],
+  "contact": {
+    "homepage": "https://github.com/frequin/death-capsule",
+    "sources": "https://github.com/frequin/death-capsule",
+    "issues": "https://github.com/frequin/death-capsule/issues"
+  },
+
+  "license": "MIT",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.frequin.deathcapsule.DeathCapsule"
+    ],
+    "client": [
+      "io.github.frequin.deathcapsule.DeathCapsuleClient"
+    ]
+  },
+  "mixins": [
+    "death_capsule.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}"
+  }
+}
