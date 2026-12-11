@@ -10,10 +10,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.ContainerComponent;
+import net.minecraft.world.level.Level;
 
 import io.github.frequin.deathcapsule.DeathCapsule;
 
@@ -63,11 +65,37 @@ public final class Capsule {
 	 * the client does not know gamerule values and gets the Capacity through menu sync.
 	 */
 	public static int capacity(Player player) {
-		if (!(player.level() instanceof ServerLevel level)) {
+		if (!(player.level() instanceof ServerLevel level) || isInactive(level)) {
 			return 0;
 		}
 		int slots = level.getGameRules().get(CapsuleGameRules.capacityRuleFor(level.getDifficulty()));
 		return CapsuleRules.clampCapacity(slots);
+	}
+
+	/**
+	 * Whether the mod is inactive in {@code level}: a hardcore world, where there is no panel, no storage and the
+	 * vanilla hardcore death applies. Read from the world's own flag, known on both sides.
+	 */
+	public static boolean isInactive(Level level) {
+		return level.getLevelData().isHardcore();
+	}
+
+	/**
+	 * Server-side menu data slot giving {@code owner}'s Capacity, computed on every sync, so that the client (which
+	 * does not know gamerule values) applies the same slot states.
+	 */
+	public static DataSlot capacitySlot(Player owner) {
+		return new DataSlot() {
+			@Override
+			public int get() {
+				return capacity(owner);
+			}
+
+			@Override
+			public void set(int value) {
+				// Computed on the server; never set.
+			}
+		};
 	}
 
 	/** State of slot {@code index} of {@code player}'s Capsule. */
@@ -100,6 +128,10 @@ public final class Capsule {
 		return false;
 	}
 
+	/**
+	 * The single deposit rule: whether {@code stack} may be put into a Capsule slot in state {@code state}.
+	 * Used by every slot, menu and quick move, on both sides.
+	 */
 	public static boolean mayPlace(CapsuleRules.SlotState state, ItemStack stack) {
 		return state.acceptsDeposit() && !isContainer(stack);
 	}

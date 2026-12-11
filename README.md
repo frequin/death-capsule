@@ -35,16 +35,18 @@ Nobody but its owner can see or touch a Capsule: no block, entity or hopper reac
 
 ### Access
 
-- **`/capsule`**: opens the Capsule as a separate, chest-like menu with the same rules. This is the access in creative.
+- **Panel**: on the right of the survival inventory screen. The Panel is not shown on other screens (chests, crafting tables…).
+- **Moving items**: drag and drop both ways. Number keys, Q and double-click behave as in vanilla, within the same rules.
+- **`/capsule`**: opens the Capsule as a separate, chest-like menu with the same rules. This is the access in creative (the creative inventory has no Panel), and a fallback if the Panel conflicts with another mod.
 
 ### Game modes
 
-| Mode | `/capsule` | Contents |
-|---|---|---|
-| Survival, Adventure | yes | kept |
-| Creative | yes | kept |
-| Spectator | refused | kept, back when leaving spectator |
-| Hardcore world | refused | mod inactive: vanilla hardcore death |
+| Mode | Panel | `/capsule` | Contents |
+|---|---|---|---|
+| Survival, Adventure | yes | yes | kept |
+| Creative | no | yes | kept |
+| Spectator | no | refused | kept, back when leaving spectator |
+| Hardcore world | no | refused | mod inactive: vanilla hardcore death |
 
 ## Configuration
 
@@ -73,6 +75,7 @@ A container that holds items is refused even when it is not in the tag.
 
 ## Compatibility
 
+- The Panel adds 27 slots to the player's inventory menu. Mods that expect the vanilla slot count there (accessories, inventory sorting) may conflict; `/capsule` still works.
 - The Capsule is outside the inventory, so `keepInventory` and grave mods do not affect it.
 
 ## Requirements
