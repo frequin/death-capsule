@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -13,8 +14,10 @@ import net.minecraft.world.inventory.ContainerSynchronizer;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.RemoteSlot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 
 import io.github.frequin.deathcapsule.capsule.Capsule;
 import io.github.frequin.deathcapsule.capsule.CapsuleContents;
@@ -139,6 +142,98 @@ public class CapsulePanelGameTests {
 	}
 
 	@GameTest
+	public void shiftClickOnThePanelFillsTheHotbarBeforeTheMainInventory(GameTestHelper helper) {
+		ServerPlayer player = TestPlayers.survivalPlayer(helper);
+		Capsule.set(player, CapsuleContents.EMPTY.with(0, new ItemStack(Items.BREAD, 10)));
+
+		player.inventoryMenu.clicked(FIRST_CAPSULE_SLOT, 0, ContainerInput.QUICK_MOVE, player);
+
+		helper.assertValueEqual(countInHotbar(player, Items.BREAD), 10, "bread in the hotbar");
+		TestPlayers.remove(helper, player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void shiftClickFromTheHotbarWithAFullMainInventoryDepositsInTheCapsule(GameTestHelper helper) {
+		ServerPlayer player = TestPlayers.survivalPlayer(helper);
+		fillMainInventory(player);
+		player.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 3));
+
+		player.inventoryMenu.clicked(FIRST_HOTBAR_SLOT, 0, ContainerInput.QUICK_MOVE, player);
+
+		helper.assertTrue(player.getInventory().getItem(0).isEmpty(), "the diamonds stayed in the hotbar");
+		helper.assertValueEqual(Capsule.get(player).get(0).getCount(), 3, "diamonds in Capsule slot 0");
+		TestPlayers.remove(helper, player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void shiftClickThatPartlyFillsTheMainInventoryLeavesTheRestInTheHotbar(GameTestHelper helper) {
+		ServerPlayer player = TestPlayers.survivalPlayer(helper);
+		fillMainInventory(player);
+		player.getInventory().setItem(Inventory.getSelectionSize(), new ItemStack(Items.STONE, 60));
+		player.getInventory().setItem(0, new ItemStack(Items.STONE, 10));
+
+		player.inventoryMenu.clicked(FIRST_HOTBAR_SLOT, 0, ContainerInput.QUICK_MOVE, player);
+
+		helper.assertValueEqual(player.getInventory().getItem(Inventory.getSelectionSize()).getCount(), 64, "stone in the main inventory stack");
+		helper.assertValueEqual(player.getInventory().getItem(0).getCount(), 6, "stone left in the hotbar");
+		helper.assertTrue(Capsule.get(player).isEmpty(0), "the rest of the stone went into the Capsule");
+		TestPlayers.remove(helper, player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void shiftClickNeverDepositsAContainerInTheCapsule(GameTestHelper helper) {
+		ServerPlayer player = TestPlayers.survivalPlayer(helper);
+		fillMainInventory(player);
+		player.getInventory().setItem(0, new ItemStack(Items.SHULKER_BOX));
+
+		player.inventoryMenu.clicked(FIRST_HOTBAR_SLOT, 0, ContainerInput.QUICK_MOVE, player);
+
+		helper.assertTrue(player.getInventory().getItem(0).is(Items.SHULKER_BOX), "the shulker box left the hotbar");
+		helper.assertTrue(Capsule.get(player).isEmpty(0), "the shulker box went into the Capsule");
+		TestPlayers.remove(helper, player);
+		helper.succeed();
+	}
+
+	@GameTest(environment = "death_capsule:normal_no_slots")
+	public void shiftClickNeitherFillsNorGrowsALockedSlot(GameTestHelper helper) {
+		ServerPlayer player = TestPlayers.survivalPlayer(helper);
+		Capsule.set(player, CapsuleContents.EMPTY.with(0, new ItemStack(Items.BREAD, 10)));
+		fillMainInventory(player);
+		player.getInventory().setItem(0, new ItemStack(Items.BREAD, 5));
+		player.getInventory().setItem(1, new ItemStack(Items.APPLE));
+
+		player.inventoryMenu.clicked(FIRST_HOTBAR_SLOT, 0, ContainerInput.QUICK_MOVE, player);
+		player.inventoryMenu.clicked(FIRST_HOTBAR_SLOT + 1, 0, ContainerInput.QUICK_MOVE, player);
+
+		helper.assertValueEqual(Capsule.get(player).get(0).getCount(), 10, "bread in the locked slot");
+		helper.assertTrue(Capsule.get(player).isEmpty(1), "the apple went into a closed slot");
+		helper.assertValueEqual(player.getInventory().getItem(0).getCount(), 5, "bread left in the hotbar");
+		helper.assertTrue(player.getInventory().getItem(1).is(Items.APPLE), "the apple left the hotbar");
+		TestPlayers.remove(helper, player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void inCreativeShiftClickNeitherReachesNorLeavesTheCapsule(GameTestHelper helper) {
+		ServerPlayer player = TestPlayers.playerInMode(helper, GameType.CREATIVE);
+		Capsule.set(player, CapsuleContents.EMPTY.with(2, new ItemStack(Items.BREAD, 10)));
+		fillMainInventory(player);
+		player.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 3));
+
+		player.inventoryMenu.clicked(FIRST_HOTBAR_SLOT, 0, ContainerInput.QUICK_MOVE, player);
+		player.inventoryMenu.clicked(FIRST_CAPSULE_SLOT + 2, 0, ContainerInput.QUICK_MOVE, player);
+
+		helper.assertValueEqual(player.getInventory().getItem(0).getCount(), 3, "diamonds left in the hotbar");
+		helper.assertTrue(Capsule.get(player).isEmpty(0), "the diamonds went into the Capsule");
+		helper.assertValueEqual(Capsule.get(player).get(2).getCount(), 10, "bread left in the Capsule");
+		TestPlayers.remove(helper, player);
+		helper.succeed();
+	}
+
+	@GameTest
 	public void chestAndCraftingTableMenusHaveNoCapsuleSlots(GameTestHelper helper) {
 		ServerPlayer player = TestPlayers.survivalPlayer(helper);
 		List<AbstractContainerMenu> menus = List.of(
@@ -151,6 +246,24 @@ public class CapsulePanelGameTests {
 		}
 		TestPlayers.remove(helper, player);
 		helper.succeed();
+	}
+
+	/** Fills the 27 slots of the main inventory (above the hotbar) with full stacks of stone. */
+	private static void fillMainInventory(ServerPlayer player) {
+		for (int i = Inventory.getSelectionSize(); i < Inventory.INVENTORY_SIZE; i++) {
+			player.getInventory().setItem(i, new ItemStack(Items.STONE, 64));
+		}
+	}
+
+	private static int countInHotbar(ServerPlayer player, Item item) {
+		int count = 0;
+		for (int i = 0; i < Inventory.getSelectionSize(); i++) {
+			ItemStack stack = player.getInventory().getItem(i);
+			if (stack.is(item)) {
+				count += stack.getCount();
+			}
+		}
+		return count;
 	}
 
 	/** Stands in for the client connection: keeps the data slot values the server sends. */
