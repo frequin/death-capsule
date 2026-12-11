@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
@@ -73,6 +74,24 @@ public class CapsuleMenu extends AbstractContainerMenu {
 	@Override
 	public boolean stillValid(Player player) {
 		return player == owner && player.isAlive();
+	}
+
+	@Override
+	public void clicked(int slotIndex, int button, ContainerInput input, Player player) {
+		if (!player.level().isClientSide() && slotIndex >= 0 && slotIndex < CAPSULE_END
+				&& slots.get(slotIndex) instanceof CapsuleSlot slot) {
+			Capsule.explainRefusal(player, slot.state(), depositedBy(input, button, player));
+		}
+		super.clicked(slotIndex, button, input, player);
+	}
+
+	/** The stack a click on a Capsule slot would put into it (cursor, or hotbar item for a number key). */
+	private ItemStack depositedBy(ContainerInput input, int button, Player player) {
+		return switch (input) {
+			case PICKUP -> getCarried();
+			case SWAP -> player.getInventory().getItem(button);
+			default -> ItemStack.EMPTY;
+		};
 	}
 
 	@Override

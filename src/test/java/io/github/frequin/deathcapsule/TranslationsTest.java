@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
+import io.github.frequin.deathcapsule.capsule.Capsule;
 import io.github.frequin.deathcapsule.capsule.CapsuleCommand;
 
 /** Every text of the mod goes through a {@code death_capsule.} key, in English and in French. */
@@ -46,7 +47,7 @@ class TranslationsTest {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = {CapsuleCommand.TITLE_KEY, CapsuleCommand.SPECTATOR_KEY, CapsuleCommand.HARDCORE_KEY})
+	@ValueSource(strings = {CapsuleCommand.TITLE_KEY, CapsuleCommand.SPECTATOR_KEY, CapsuleCommand.HARDCORE_KEY, Capsule.CONTAINER_REFUSED_KEY})
 	void keysUsedByTheCodeExist(String key) throws IOException {
 		assertTrue(load("en_us").containsKey(key), key);
 	}

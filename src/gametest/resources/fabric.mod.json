@@ -12,7 +12,8 @@
       "io.github.frequin.deathcapsule.gametest.CapsulePersistenceGameTests",
       "io.github.frequin.deathcapsule.gametest.CapsuleMenuGameTests",
       "io.github.frequin.deathcapsule.gametest.CapsuleCommandGameTests",
-      "io.github.frequin.deathcapsule.gametest.CapsuleGameModeGameTests"
+      "io.github.frequin.deathcapsule.gametest.CapsuleGameModeGameTests",
+      "io.github.frequin.deathcapsule.gametest.ContainerGameTests"
     ]
   },
   "depends": {

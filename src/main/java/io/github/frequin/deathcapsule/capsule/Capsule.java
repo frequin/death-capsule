@@ -2,9 +2,17 @@ package io.github.frequin.deathcapsule.capsule;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.item.component.ContainerComponent;
 
 import io.github.frequin.deathcapsule.DeathCapsule;
 
@@ -21,6 +29,16 @@ public final class Capsule {
 					.persistent(CapsuleContents.CODEC)
 					.copyOnDeath()
 					.initializer(() -> CapsuleContents.EMPTY));
+
+	/**
+	 * Items always refused in the Capsule (datapack tag); datapacks add modded Containers to it, as the mod has no
+	 * code for other mods (docs/adr/0004-no-integration-with-other-mods.md).
+	 */
+	public static final TagKey<Item> FORBIDDEN = TagKey.create(Registries.ITEM,
+			Identifier.fromNamespaceAndPath(DeathCapsule.MOD_ID, "forbidden"));
+
+	/** Action bar message when a Container is refused; the item stays where it was. */
+	public static final String CONTAINER_REFUSED_KEY = "death_capsule.message.container_refused";
 
 	private Capsule() {
 	}
@@ -49,10 +67,41 @@ public final class Capsule {
 	}
 
 	/**
-	 * The single deposit rule: whether {@code stack} may be put into a Capsule slot in state {@code state}.
-	 * Used by every slot, menu and quick move, on both sides.
+	 * Whether {@code stack} is a Container, refused in the Capsule even when empty: an item in the
+	 * {@link #FORBIDDEN} tag, or any item holding other items.
 	 */
+	public static boolean isContainer(ItemStack stack) {
+		return stack.is(FORBIDDEN) || holdsItems(stack);
+	}
+
+	/**
+	 * Whether {@code stack} carries non-empty contents in a content component ({@code minecraft:container},
+	 * {@code minecraft:bundle_contents}, or a mod component of the same kind). An empty content component does not
+	 * count (in 26.3 chests, furnaces, campfires... carry one by default), and a loaded crossbow is a weapon,
+	 * not a Container.
+	 */
+	private static boolean holdsItems(ItemStack stack) {
+		for (TypedDataComponent<?> component : stack.getComponents()) {
+			if (component.value() instanceof ContainerComponent<?> contents
+					&& !(contents instanceof ChargedProjectiles)
+					&& contents.itemCopies().anyMatch(item -> !item.isEmpty())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static boolean mayPlace(CapsuleRules.SlotState state, ItemStack stack) {
-		return state.acceptsDeposit();
+		return state.acceptsDeposit() && !isContainer(stack);
+	}
+
+	/**
+	 * Tells {@code player} on the action bar that {@code stack} was refused if it is a Container that would otherwise
+	 * have gone into a slot in state {@code state}. A deposit refused by a locked slot gets no message.
+	 */
+	public static void explainRefusal(Player player, CapsuleRules.SlotState state, ItemStack stack) {
+		if (state.acceptsDeposit() && isContainer(stack)) {
+			player.sendOverlayMessage(Component.translatable(CONTAINER_REFUSED_KEY).withStyle(ChatFormatting.RED));
+		}
 	}
 }
