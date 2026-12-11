@@ -5,6 +5,10 @@ import org.apache.logging.log4j.Logger;
 
 import net.fabricmc.api.ModInitializer;
 
+import io.github.frequin.deathcapsule.capsule.Capsule;
+import io.github.frequin.deathcapsule.capsule.CapsuleCommand;
+import io.github.frequin.deathcapsule.capsule.CapsuleMenu;
+
 public class DeathCapsule implements ModInitializer {
 
 	public static final String MOD_ID = "death_capsule";
@@ -13,6 +17,9 @@ public class DeathCapsule implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ClientRequirement.register();
+		Capsule.register();
+		CapsuleMenu.register();
+		CapsuleCommand.register();
 		LOGGER.info("Death Capsule loaded");
 	}
 
