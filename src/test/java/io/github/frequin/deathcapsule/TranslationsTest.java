@@ -46,8 +46,14 @@ class TranslationsTest {
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = {CapsuleCommand.TITLE_KEY})
+	@ValueSource(strings = {CapsuleCommand.TITLE_KEY, CapsuleCommand.SPECTATOR_KEY, CapsuleCommand.HARDCORE_KEY})
 	void keysUsedByTheCodeExist(String key) throws IOException {
 		assertTrue(load("en_us").containsKey(key), key);
+	}
+
+	@Test
+	void gameModeRefusalsAreTranslatedIntoFrench() throws IOException {
+		assertEquals("La Capsule est inaccessible en spectateur", load("fr_fr").get(CapsuleCommand.SPECTATOR_KEY));
+		assertEquals("La Capsule est inactive en hardcore", load("fr_fr").get(CapsuleCommand.HARDCORE_KEY));
 	}
 }
