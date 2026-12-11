@@ -3,6 +3,8 @@ package io.github.frequin.deathcapsule.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -42,12 +44,45 @@ public final class CapsulePanelView {
 	private static final int TEXTURE_RIGHT_BORDER = CapsulePanel.IMAGE_WIDTH - CapsulePanel.BORDER;
 	private static final int TEXTURE_BOTTOM_BORDER = 222 - CapsulePanel.BORDER;
 
+	/** Where the collapsed panels are remembered, from client start. */
+	private static @Nullable PanelStateFile state;
+
 	private CapsulePanelView() {
 	}
 
-	/** Whether the inventory screen of {@code player} showing {@code menu} draws the panel. */
-	public static boolean isShown(AbstractContainerMenu menu, Player player) {
+	/**
+	 * Starts remembering the collapsed panels in {@code file}, read at client start: the client's panel slots of a
+	 * player who collapsed the panel are then hidden, so they can be neither drawn nor clicked.
+	 */
+	public static void rememberIn(PanelStateFile file) {
+		state = file;
+		CapsulePanel.setCollapsed(player -> player.level().isClientSide() && file.isCollapsed(player.getUUID()));
+	}
+
+	/** Collapses the panel of {@code player} if it is expanded, expands it otherwise, and remembers it. */
+	public static void toggle(Player player) {
+		if (state != null) {
+			state.setCollapsed(player.getUUID(), !state.isCollapsed(player.getUUID()));
+		}
+	}
+
+	/**
+	 * Whether the inventory screen of {@code player} showing {@code menu} has the panel, collapsed or not, and so
+	 * its collapse button.
+	 */
+	public static boolean isAvailable(AbstractContainerMenu menu, Player player) {
 		return CapsulePanel.isAvailableTo(player) && capsuleSlots(menu).size() == CapsuleRules.SIZE;
+	}
+
+	/** Whether the inventory screen of {@code player} showing {@code menu} draws the panel: available, not collapsed. */
+	public static boolean isShown(AbstractContainerMenu menu, Player player) {
+		return isAvailable(menu, player) && !CapsulePanel.isCollapsedFor(player);
+	}
+
+	/** Same as {@link #isAvailable(AbstractContainerMenu, Player)} for the local player. */
+	public static boolean isAvailable(AbstractContainerMenu menu) {
+		Player player = Minecraft.getInstance().player;
+		return player != null && isAvailable(menu, player);
 	}
 
 	/** Same as {@link #isShown(AbstractContainerMenu, Player)} for the local player. */

@@ -64,6 +64,14 @@ class TranslationsTest {
 	}
 
 	@Test
+	void theCollapseButtonTooltipsAreTranslated() throws IOException {
+		assertEquals("Masquer la Capsule", load("fr_fr").get(CapsulePanel.HIDE_KEY));
+		assertEquals("Afficher la Capsule", load("fr_fr").get(CapsulePanel.SHOW_KEY));
+		assertEquals("Hide the Capsule", load("en_us").get(CapsulePanel.HIDE_KEY));
+		assertEquals("Show the Capsule", load("en_us").get(CapsulePanel.SHOW_KEY));
+	}
+
+	@Test
 	void theLockedSlotTooltipIsTranslated() throws IOException {
 		assertTrue(load("en_us").containsKey(CapsuleSlot.LOCKED_TOOLTIP_KEY), CapsuleSlot.LOCKED_TOOLTIP_KEY);
 	}

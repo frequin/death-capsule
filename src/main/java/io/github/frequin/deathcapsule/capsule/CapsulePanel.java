@@ -1,5 +1,7 @@
 package io.github.frequin.deathcapsule.capsule;
 
+import java.util.function.Predicate;
+
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
@@ -17,6 +19,10 @@ public final class CapsulePanel {
 	public static final int END_SLOT = FIRST_SLOT + CapsuleRules.SIZE;
 	public static final int COLUMNS = 3;
 
+	/** Tooltips of the collapse button. */
+	public static final String HIDE_KEY = "death_capsule.panel.hide";
+	public static final String SHOW_KEY = "death_capsule.panel.show";
+
 	/** Width of the vanilla inventory and chest images (and of their textures). */
 	public static final int IMAGE_WIDTH = 176;
 	/** Left edge of the panel, 2 pixels right of the inventory image (where vanilla draws the potion effects). */
@@ -28,7 +34,23 @@ public final class CapsulePanel {
 	public static final int SLOT_SIZE = 18;
 	public static final int WIDTH = BORDER + COLUMNS * SLOT_SIZE + BORDER;
 
+	/** Whether a player collapsed the panel: never on a server; set by the client to its remembered state. */
+	private static Predicate<Player> collapsed = player -> false;
+
 	private CapsulePanel() {
+	}
+
+	/**
+	 * Sets how the client tells whether a player collapsed the panel. Collapsing is client-side only: it hides the
+	 * panel slots of the client's menu, the server's rules are unchanged.
+	 */
+	public static void setCollapsed(Predicate<Player> isCollapsed) {
+		collapsed = isCollapsed;
+	}
+
+	/** Whether {@code player} collapsed the panel (only ever true for the client's own menu). */
+	public static boolean isCollapsedFor(Player player) {
+		return collapsed.test(player);
 	}
 
 	/** X of the item in Capsule slot {@code index}, relative to the screen's left. */

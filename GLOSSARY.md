@@ -25,5 +25,5 @@ An item that can hold other items, empty or not, and so is refused in the **Caps
 _Avoid_: bag (generic sense), holder
 
 **Panel**:
-The **Capsule** grid drawn next to the survival inventory screen. Distinct from the `/capsule` menu, a separate chest-like screen with the same rules.
+The **Capsule** grid drawn next to the survival inventory screen, collapsible. Distinct from the `/capsule` menu, a separate chest-like screen with the same rules.
 _Avoid_: sidebar, tab
