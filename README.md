@@ -4,6 +4,22 @@ Death Capsule is a Minecraft (Fabric) mod that gives every player a small person
 
 Status: in development.
 
+## How it works
+
+### Death
+
+The Capsule's contents survive every death (lava, the void, `/kill`, PvP, explosions) in every dimension, at no cost. Curse of Vanishing does not destroy an item in the Capsule, and a Totem of Undying in the Capsule does not trigger. Armour, inventory and XP follow vanilla rules, with or without `keepInventory`.
+
+Nobody but its owner can see or touch a Capsule: no block, entity or hopper reaches it.
+
+### Access
+
+- **`/capsule`**: opens the Capsule as a separate, chest-like menu. This is the access in creative.
+
+## Compatibility
+
+- The Capsule is outside the inventory, so `keepInventory` and grave mods do not affect it.
+
 ## Requirements
 
 Minecraft 26.3 with [Fabric Loader](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api). Required on both the server and every client: a client without the mod is refused when joining.

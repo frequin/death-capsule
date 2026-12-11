@@ -1,0 +1,53 @@
+package io.github.frequin.deathcapsule;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.api.Test;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import io.github.frequin.deathcapsule.capsule.CapsuleCommand;
+
+/** Every text of the mod goes through a {@code death_capsule.} key, in English and in French. */
+class TranslationsTest {
+
+	private static Map<String, String> load(String language) throws IOException {
+		String path = "/assets/death_capsule/lang/" + language + ".json";
+		try (InputStream in = TranslationsTest.class.getResourceAsStream(path)) {
+			assertNotNull(in, path + " is missing");
+			return new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), new TypeToken<Map<String, String>>() { }.getType());
+		}
+	}
+
+	@Test
+	void englishAndFrenchHaveTheSameKeys() throws IOException {
+		assertEquals(load("en_us").keySet(), load("fr_fr").keySet());
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {"en_us", "fr_fr"})
+	void allKeysArePrefixedAndTranslated(String language) throws IOException {
+		for (Map.Entry<String, String> entry : load(language).entrySet()) {
+			assertTrue(entry.getKey().startsWith("death_capsule."), entry.getKey());
+			assertFalse(entry.getValue().isBlank(), entry.getKey());
+		}
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {CapsuleCommand.TITLE_KEY})
+	void keysUsedByTheCodeExist(String key) throws IOException {
+		assertTrue(load("en_us").containsKey(key), key);
+	}
+}
