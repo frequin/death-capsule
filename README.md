@@ -6,6 +6,10 @@ Status: in development.
 
 ## How it works
 
+### Containers
+
+Containers are not allowed, even empty: shulker boxes, bundles, and any item that holds other items, modded ones included. A refused Container stays on the cursor, with a message on the action bar. A loaded crossbow is a weapon, not a Container.
+
 ### Death
 
 The Capsule's contents survive every death (lava, the void, `/kill`, PvP, explosions) in every dimension, at no cost. Curse of Vanishing does not destroy an item in the Capsule, and a Totem of Undying in the Capsule does not trigger. Armour, inventory and XP follow vanilla rules, with or without `keepInventory`.
@@ -24,6 +28,22 @@ Nobody but its owner can see or touch a Capsule: no block, entity or hopper reac
 | Creative | yes | kept |
 | Spectator | refused | kept, back when leaving spectator |
 | Hardcore world | refused | mod inactive: vanilla hardcore death |
+
+## Configuration
+
+There is no config file.
+
+Containers that are empty are recognised by the `death_capsule:forbidden` item tag (shulker boxes and bundles by default). To refuse a modded container, add it with a datapack, in `data/death_capsule/tags/item/forbidden.json`:
+
+```json
+{
+  "values": [
+    { "id": "examplemod:backpack", "required": false }
+  ]
+}
+```
+
+A container that holds items is refused even when it is not in the tag.
 
 ## Compatibility
 

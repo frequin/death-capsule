@@ -2,5 +2,6 @@
   "death_capsule.container.capsule": "Capsule",
   "death_capsule.command.spectator": "The Capsule is unavailable in spectator mode",
   "death_capsule.command.hardcore": "The Capsule is inactive in hardcore",
+  "death_capsule.message.container_refused": "Containers don't go in the Capsule",
   "death_capsule.disconnect.client_required": "Death Capsule must be installed on the client to join this server."
 }
