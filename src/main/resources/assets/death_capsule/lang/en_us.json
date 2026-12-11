@@ -1,5 +1,7 @@
 {
   "death_capsule.container.capsule": "Capsule",
+  "death_capsule.panel.hide": "Hide the Capsule",
+  "death_capsule.panel.show": "Show the Capsule",
   "death_capsule.slot.locked": "Locked: withdraw only",
   "death_capsule.command.spectator": "The Capsule is unavailable in spectator mode",
   "death_capsule.command.hardcore": "The Capsule is inactive in hardcore",

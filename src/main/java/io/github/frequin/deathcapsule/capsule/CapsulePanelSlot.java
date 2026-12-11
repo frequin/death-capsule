@@ -8,7 +8,8 @@ import net.minecraft.world.entity.player.Player;
 /**
  * A Capsule slot of the inventory menu. Same rules as any {@link CapsuleSlot}; it is only shown when the panel is
  * available to its owner (see {@link CapsulePanel#isAvailableTo}), so the creative screen, which re-wraps every
- * inventory menu slot, neither shows it nor lets the player click it.
+ * inventory menu slot, neither shows it nor lets the player click it. On the client, a collapsed panel hides it the
+ * same way (see {@link CapsulePanel#isCollapsedFor}).
  */
 public class CapsulePanelSlot extends CapsuleSlot {
 
@@ -21,6 +22,6 @@ public class CapsulePanelSlot extends CapsuleSlot {
 
 	@Override
 	public boolean isActive() {
-		return CapsulePanel.isAvailableTo(owner) && super.isActive();
+		return CapsulePanel.isAvailableTo(owner) && !CapsulePanel.isCollapsedFor(owner) && super.isActive();
 	}
 }
