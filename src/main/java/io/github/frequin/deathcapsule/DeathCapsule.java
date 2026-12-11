@@ -12,6 +12,7 @@ public class DeathCapsule implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ClientRequirement.register();
 		LOGGER.info("Death Capsule loaded");
 	}
 
