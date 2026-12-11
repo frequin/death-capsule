@@ -52,18 +52,7 @@ public class CapsuleMenu extends AbstractContainerMenu {
 
 	/** Server side: the menu of {@code owner}'s own Capsule. */
 	public static CapsuleMenu forOwner(int containerId, Player owner) {
-		DataSlot capacity = new DataSlot() {
-			@Override
-			public int get() {
-				return Capsule.capacity(owner);
-			}
-
-			@Override
-			public void set(int value) {
-				// Computed on the server; never set.
-			}
-		};
-		return new CapsuleMenu(containerId, owner.getInventory(), new CapsuleContainer(owner), capacity);
+		return new CapsuleMenu(containerId, owner.getInventory(), new CapsuleContainer(owner), Capsule.capacitySlot(owner));
 	}
 
 	/** Registers the menu type; called once from the mod initializer. */
@@ -78,20 +67,8 @@ public class CapsuleMenu extends AbstractContainerMenu {
 
 	@Override
 	public void clicked(int slotIndex, int button, ContainerInput input, Player player) {
-		if (!player.level().isClientSide() && slotIndex >= 0 && slotIndex < CAPSULE_END
-				&& slots.get(slotIndex) instanceof CapsuleSlot slot) {
-			Capsule.explainRefusal(player, slot.state(), depositedBy(input, button, player));
-		}
+		CapsuleSlot.explainRefusedClick(this, slotIndex, button, input, player);
 		super.clicked(slotIndex, button, input, player);
-	}
-
-	/** The stack a click on a Capsule slot would put into it (cursor, or hotbar item for a number key). */
-	private ItemStack depositedBy(ContainerInput input, int button, Player player) {
-		return switch (input) {
-			case PICKUP -> getCarried();
-			case SWAP -> player.getInventory().getItem(button);
-			default -> ItemStack.EMPTY;
-		};
 	}
 
 	@Override

@@ -20,6 +20,7 @@ import com.google.gson.reflect.TypeToken;
 
 import io.github.frequin.deathcapsule.capsule.Capsule;
 import io.github.frequin.deathcapsule.capsule.CapsuleCommand;
+import io.github.frequin.deathcapsule.capsule.CapsulePanel;
 import io.github.frequin.deathcapsule.capsule.CapsuleSlot;
 
 /** Every text of the mod goes through a {@code death_capsule.} key, in English and in French. */

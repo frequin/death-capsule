@@ -23,3 +23,7 @@ _Avoid_: blocked slot, disabled slot
 **Container**:
 An item that can hold other items, empty or not, and so is refused in the **Capsule**: an item in the `death_capsule:forbidden` tag, or any item carrying non-empty item contents. An empty content component does not make a Container (chests and furnaces carry one by default), and a loaded crossbow is a weapon, not a Container.
 _Avoid_: bag (generic sense), holder
+
+**Panel**:
+The **Capsule** grid drawn next to the survival inventory screen. Distinct from the `/capsule` menu, a separate chest-like screen with the same rules.
+_Avoid_: sidebar, tab
