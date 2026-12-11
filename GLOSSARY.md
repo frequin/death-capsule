@@ -1,21 +1,25 @@
-# Capsule
+# Death Capsule
 
-Mod Minecraft (Fabric) qui donne à chaque joueur une petite réserve dont le contenu survit à la mort.
+Minecraft (Fabric) mod that gives every player a small personal storage whose contents survive death.
 
-## Langage
+## Language
 
 **Capsule**:
-Réserve personnelle à faible capacité dont le contenu survit à la mort. Propre à chaque joueur, hors de l'inventaire.
-_Avoid_: réserve, coffre de mort, inventaire lié
+A player's own low-capacity storage, outside the inventory, whose contents survive death. Nobody else can see or reach it.
+_Avoid_: death chest, bound inventory, storage
 
-**Capacité**:
-Nombre d'emplacements de Capsule ouverts au dépôt, fixé par la difficulté courante et la gamerule correspondante.
-_Avoid_: taille, slots
+**Capacity**:
+The number of **Open slots** of a **Capsule**, set by the current difficulty and its gamerule.
+_Avoid_: size, slot count
 
-**Emplacement verrouillé**:
-Emplacement au-delà de la Capacité qui contient encore des objets (après une baisse de Capacité). On peut seulement en retirer.
-_Avoid_: emplacement bloqué, emplacement désactivé
+**Open slot**:
+A **Capsule** slot within the **Capacity**: items can be put in and taken out.
+_Avoid_: free slot, unlocked slot
 
-**Conteneur**:
-Objet pouvant contenir d'autres objets (boîte de Shulker, sac, conteneurs de mods), qu'il soit vide ou non. Refusé dans la Capsule.
-_Avoid_: sac (au sens générique), contenant
+**Locked slot**:
+A **Capsule** slot beyond the **Capacity** that still holds items, after the **Capacity** dropped. Items can only be taken out; it opens again when the **Capacity** rises.
+_Avoid_: blocked slot, disabled slot
+
+**Container**:
+An item that can hold other items, empty or not, and so is refused in the **Capsule**: an item in the `death_capsule:forbidden` tag, or any item carrying non-empty item contents. An empty content component does not make a Container (chests and furnaces carry one by default), and a loaded crossbow is a weapon, not a Container.
+_Avoid_: bag (generic sense), holder
