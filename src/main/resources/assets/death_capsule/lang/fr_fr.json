@@ -1,7 +1,16 @@
 {
   "death_capsule.container.capsule": "Capsule",
+  "death_capsule.slot.locked": "Verrouillé : retrait seulement",
   "death_capsule.command.spectator": "La Capsule est inaccessible en spectateur",
   "death_capsule.command.hardcore": "La Capsule est inactive en hardcore",
   "death_capsule.message.container_refused": "Les conteneurs ne vont pas dans la Capsule",
-  "death_capsule.disconnect.client_required": "Death Capsule doit être installé sur le client pour rejoindre ce serveur."
+  "death_capsule.disconnect.client_required": "Death Capsule doit être installé sur le client pour rejoindre ce serveur.",
+  "gamerule.death_capsule.slots_peaceful": "Capacité de la Capsule en paisible",
+  "gamerule.death_capsule.slots_peaceful.description": "Nombre d'emplacements de Capsule ouverts au dépôt en paisible (0 à 27)",
+  "gamerule.death_capsule.slots_easy": "Capacité de la Capsule en facile",
+  "gamerule.death_capsule.slots_easy.description": "Nombre d'emplacements de Capsule ouverts au dépôt en facile (0 à 27)",
+  "gamerule.death_capsule.slots_normal": "Capacité de la Capsule en normal",
+  "gamerule.death_capsule.slots_normal.description": "Nombre d'emplacements de Capsule ouverts au dépôt en normal (0 à 27)",
+  "gamerule.death_capsule.slots_hard": "Capacité de la Capsule en difficile",
+  "gamerule.death_capsule.slots_hard.description": "Nombre d'emplacements de Capsule ouverts au dépôt en difficile (0 à 27)"
 }

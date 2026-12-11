@@ -14,11 +14,6 @@ class CapsuleRulesTest {
 	}
 
 	@Test
-	void capacityIsFiveForNow() {
-		assertEquals(5, CapsuleRules.capacity());
-	}
-
-	@Test
 	void slotsBelowCapacityAreOpen() {
 		assertEquals(CapsuleRules.SlotState.OPEN, CapsuleRules.slotState(0, 5, false));
 		assertEquals(CapsuleRules.SlotState.OPEN, CapsuleRules.slotState(4, 5, true));

@@ -2,22 +2,14 @@ package io.github.frequin.deathcapsule.capsule;
 
 /**
  * Pure Capsule rules (no Minecraft types): size, Capacity and the state of each slot.
- * The single place where Capacity and the "may deposit" rule are decided.
+ * The single place where the Capacity bounds and the "may deposit" rule are decided.
  */
 public final class CapsuleRules {
 
 	/** Number of slots of a Capsule (upper bound of the Capacity). */
 	public static final int SIZE = 27;
 
-	/** Capacity while it is not yet driven by the difficulty and the gamerules. */
-	private static final int FIXED_CAPACITY = 5;
-
 	private CapsuleRules() {
-	}
-
-	/** Current Capacity. Fixed for now; later read from the difficulty and its gamerule. */
-	public static int capacity() {
-		return FIXED_CAPACITY;
 	}
 
 	/** Brings a Capacity value back within 0..{@link #SIZE}. */
