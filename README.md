@@ -36,7 +36,7 @@ Nobody but its owner can see or touch a Capsule: no block, entity or hopper reac
 ### Access
 
 - **Panel**: on the right of the survival inventory screen. The Panel is not shown on other screens (chests, crafting tables…).
-- **Moving items**: drag and drop both ways. Number keys, Q and double-click behave as in vanilla, within the same rules.
+- **Moving items**: drag and drop both ways. Shift+click from the Capsule sends the item to the inventory. Shift+click from the inventory does the vanilla move first (armour to its slot, hotbar ↔ inventory) and only goes to the Capsule when the vanilla move cannot move anything. Number keys, Q and double-click behave as in vanilla, within the same rules.
 - **`/capsule`**: opens the Capsule as a separate, chest-like menu with the same rules. This is the access in creative (the creative inventory has no Panel), and a fallback if the Panel conflicts with another mod.
 
 ### Game modes
