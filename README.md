@@ -16,6 +16,15 @@ Nobody but its owner can see or touch a Capsule: no block, entity or hopper reac
 
 - **`/capsule`**: opens the Capsule as a separate, chest-like menu. This is the access in creative.
 
+### Game modes
+
+| Mode | `/capsule` | Contents |
+|---|---|---|
+| Survival, Adventure | yes | kept |
+| Creative | yes | kept |
+| Spectator | refused | kept, back when leaving spectator |
+| Hardcore world | refused | mod inactive: vanilla hardcore death |
+
 ## Compatibility
 
 - The Capsule is outside the inventory, so `keepInventory` and grave mods do not affect it.

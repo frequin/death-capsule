@@ -1,8 +1,19 @@
 package io.github.frequin.deathcapsule.gametest;
 
+import java.util.UUID;
+
+import com.mojang.authlib.GameProfile;
+
+import io.netty.channel.embedded.EmbeddedChannel;
+
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameType;
@@ -22,6 +33,22 @@ final class TestPlayers {
 		markLoaded(player);
 		Vec3 pos = helper.absoluteVec(Vec3.ZERO);
 		player.teleportTo(pos.x(), pos.y(), pos.z());
+		return player;
+	}
+
+	/**
+	 * A player in the player list whose game mode is the real one (the game-test mock player always reports
+	 * creative), so that switching it with {@link ServerPlayer#setGameMode} is seen by the mod.
+	 */
+	static ServerPlayer playerInMode(GameTestHelper helper, GameType mode) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
+		ServerPlayer player = new ServerPlayer(server, helper.getLevel(), profile, ClientInformation.createDefault());
+		Connection connection = new Connection(PacketFlow.SERVERBOUND);
+		new EmbeddedChannel(connection);
+		server.getPlayerList().placeNewPlayer(connection, player, CommonListenerCookie.createInitial(profile, false));
+		player.setGameMode(mode);
+		markLoaded(player);
 		return player;
 	}
 
