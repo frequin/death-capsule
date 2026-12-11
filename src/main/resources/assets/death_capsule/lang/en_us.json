@@ -1,1 +1,3 @@
-{}
+{
+  "death_capsule.disconnect.client_required": "Death Capsule must be installed on the client to join this server."
+}
