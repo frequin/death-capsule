@@ -1,7 +1,16 @@
 {
   "death_capsule.container.capsule": "Capsule",
+  "death_capsule.slot.locked": "Locked: withdraw only",
   "death_capsule.command.spectator": "The Capsule is unavailable in spectator mode",
   "death_capsule.command.hardcore": "The Capsule is inactive in hardcore",
   "death_capsule.message.container_refused": "Containers don't go in the Capsule",
-  "death_capsule.disconnect.client_required": "Death Capsule must be installed on the client to join this server."
+  "death_capsule.disconnect.client_required": "Death Capsule must be installed on the client to join this server.",
+  "gamerule.death_capsule.slots_peaceful": "Capsule capacity in Peaceful",
+  "gamerule.death_capsule.slots_peaceful.description": "Number of Capsule slots open for deposit in Peaceful (0 to 27)",
+  "gamerule.death_capsule.slots_easy": "Capsule capacity in Easy",
+  "gamerule.death_capsule.slots_easy.description": "Number of Capsule slots open for deposit in Easy (0 to 27)",
+  "gamerule.death_capsule.slots_normal": "Capsule capacity in Normal",
+  "gamerule.death_capsule.slots_normal.description": "Number of Capsule slots open for deposit in Normal (0 to 27)",
+  "gamerule.death_capsule.slots_hard": "Capsule capacity in Hard",
+  "gamerule.death_capsule.slots_hard.description": "Number of Capsule slots open for deposit in Hard (0 to 27)"
 }

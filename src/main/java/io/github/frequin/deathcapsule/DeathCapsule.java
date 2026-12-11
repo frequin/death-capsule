@@ -7,6 +7,7 @@ import net.fabricmc.api.ModInitializer;
 
 import io.github.frequin.deathcapsule.capsule.Capsule;
 import io.github.frequin.deathcapsule.capsule.CapsuleCommand;
+import io.github.frequin.deathcapsule.capsule.CapsuleGameRules;
 import io.github.frequin.deathcapsule.capsule.CapsuleMenu;
 
 public class DeathCapsule implements ModInitializer {
@@ -17,6 +18,7 @@ public class DeathCapsule implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ClientRequirement.register();
+		CapsuleGameRules.register();
 		Capsule.register();
 		CapsuleMenu.register();
 		CapsuleCommand.register();

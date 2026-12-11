@@ -6,6 +6,23 @@ Status: in development.
 
 ## How it works
 
+### Capacity
+
+The number of open slots depends on the current difficulty:
+
+| Difficulty | Capacity |
+|---|---|
+| Peaceful | 9 |
+| Easy | 9 |
+| Normal | 5 |
+| Hard | 3 |
+
+Each slot takes a normal stack of any allowed item. The Capacity is read again on every interaction, so a change of difficulty or gamerule applies at once.
+
+### Locked slots
+
+When the Capacity drops, occupied slots beyond it become locked: they are greyed out with a padlock, and you can take items out but not put any in. Their contents still survive death and are never thrown away. When the Capacity rises again, they open with their contents. The last slots lock first.
+
 ### Containers
 
 Containers are not allowed, even empty: shulker boxes, bundles, and any item that holds other items, modded ones included. A refused Container stays on the cursor, with a message on the action bar. A loaded crossbow is a weapon, not a Container.
@@ -18,7 +35,7 @@ Nobody but its owner can see or touch a Capsule: no block, entity or hopper reac
 
 ### Access
 
-- **`/capsule`**: opens the Capsule as a separate, chest-like menu. This is the access in creative.
+- **`/capsule`**: opens the Capsule as a separate, chest-like menu with the same rules. This is the access in creative.
 
 ### Game modes
 
@@ -31,7 +48,16 @@ Nobody but its owner can see or touch a Capsule: no block, entity or hopper reac
 
 ## Configuration
 
-There is no config file.
+There is no config file. The Capacity per difficulty is set by world gamerules, which an operator can change in game with `/gamerule` and which are shown at world creation:
+
+| Gamerule | Default | Range | Meaning |
+|---|---|---|---|
+| `death_capsule:slots_peaceful` | 9 | 0 to 27 | Capacity in Peaceful (0: no deposit, contents kept and locked) |
+| `death_capsule:slots_easy` | 9 | 0 to 27 | Capacity in Easy |
+| `death_capsule:slots_normal` | 5 | 0 to 27 | Capacity in Normal |
+| `death_capsule:slots_hard` | 3 | 0 to 27 | Capacity in Hard |
+
+Lowering a gamerule locks the extra slots; raising it opens them again.
 
 Containers that are empty are recognised by the `death_capsule:forbidden` item tag (shulker boxes and bundles by default). To refuse a modded container, add it with a datapack, in `data/death_capsule/tags/item/forbidden.json`:
 

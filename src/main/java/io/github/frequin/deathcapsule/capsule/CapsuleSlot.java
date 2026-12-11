@@ -12,6 +12,9 @@ import net.minecraft.world.item.ItemStack;
  */
 public class CapsuleSlot extends Slot {
 
+	/** Tooltip of a Locked slot. */
+	public static final String LOCKED_TOOLTIP_KEY = "death_capsule.slot.locked";
+
 	private final IntSupplier capacity;
 
 	public CapsuleSlot(Container container, int index, int x, int y, IntSupplier capacity) {

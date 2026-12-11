@@ -7,6 +7,7 @@ import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -56,9 +57,17 @@ public final class Capsule {
 		player.setAttached(ATTACHMENT, contents);
 	}
 
-	/** Capacity of {@code player}'s Capsule right now. */
+	/**
+	 * Capacity of {@code player}'s Capsule right now: the gamerule of the current difficulty, brought back within
+	 * 0..27. Read again on every interaction, so a change of difficulty or gamerule applies at once. Server side only:
+	 * the client does not know gamerule values and gets the Capacity through menu sync.
+	 */
 	public static int capacity(Player player) {
-		return CapsuleRules.capacity();
+		if (!(player.level() instanceof ServerLevel level)) {
+			return 0;
+		}
+		int slots = level.getGameRules().get(CapsuleGameRules.capacityRuleFor(level.getDifficulty()));
+		return CapsuleRules.clampCapacity(slots);
 	}
 
 	/** State of slot {@code index} of {@code player}'s Capsule. */

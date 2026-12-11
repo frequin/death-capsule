@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:all_of",
+  "definitions": [
+    {
+      "type": "minecraft:difficulty",
+      "difficulty": "normal"
+    },
+    {
+      "type": "minecraft:game_rules",
+      "rules": {
+        "death_capsule:slots_normal": 0
+      }
+    }
+  ]
+}
